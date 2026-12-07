@@ -1,0 +1,47 @@
+@page "/islands/{Name}"
+@using MyIslands
+
+<PageTitle>Island Details</PageTitle>
+
+@if (island == null)
+{
+    <h3>Island Not Found</h3>
+}
+else
+{
+    <h1>@island.Name</h1>
+
+    <img src="@island.Image"
+         alt="@island.Name"
+         style="width:500px; max-width:100%;" />
+
+    <p>@island.Description</p>
+
+    <p><strong>Capital:</strong> @island.Capital</p>
+
+    <h3>Top Attractions</h3>
+
+    <ul>
+        @foreach (var attraction in island.Attractions)
+        {
+            <li>@attraction</li>
+        }
+    </ul>
+
+    <a href="/islands" class="btn btn-primary">
+        Back to Islands
+    </a>
+}
+
+@code
+{
+    [Parameter]
+    public string? Name { get; set; }
+
+    private IslandModel? island;
+
+    protected override void OnParametersSet()
+    {
+        island = IslandData.GetIslandByName(Name);
+    }
+}

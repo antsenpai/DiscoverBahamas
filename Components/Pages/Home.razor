@@ -1,0 +1,88 @@
+﻿@page "/"
+@using MyIslands
+@rendermode InteractiveServer
+
+<PageTitle>Discover The Bahamas</PageTitle>
+
+<h1>Welcome to The Bahamas</h1>
+
+<p>Discover beautiful beaches, amazing islands, and rich culture.</p>
+
+<a class="btn btn-warning" href="/islands">
+    Explore Our Islands
+</a>
+
+<hr />
+
+<h2>Featured Locations</h2>
+
+<div class="row">
+    @foreach (var island in islands)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="@island.Image"
+                     style="height:200px"
+                     alt="@island.Name" />
+
+                <div class="card-body">
+                    <h4>@island.Name</h4>
+                    <p>@island.Description</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<hr />
+
+<h2>Did You Know?</h2>
+
+<button class="btn btn-primary" @onclick="ShowFact">
+    Click Me
+</button>
+
+<p>@RandomFact</p>
+
+@code
+{
+    public List<MyIslands.IslandModel> islands = new()
+    {
+        new MyIslands.IslandModel
+        {
+            Name = "New Providence",
+            Image = "/images/new-providence.jpg",
+            Description = "Home of Nassau"
+        },
+
+        new MyIslands.IslandModel
+        {
+            Name = "Abaco",
+            Image = "/images/abaco.jpg",
+            Description = "Home of Marsh Harbour"
+        },
+
+        new MyIslands.IslandModel
+        {
+            Name = "Eleuthera",
+            Image = "/images/eleuthera.jpg",
+            Description = "Home of Governor's Harbour"
+        }
+    };
+
+    private List<string> Facts = new()
+    {
+        "The Bahamas has around 700 islands and cays.",
+        "The capital of The Bahamas is Nassau.",
+        "The Bahamas gained independence in 1973.",
+        "The Bahamas has the third-largest barrier reef system."
+    };
+
+    public string RandomFact = "Random Facts about The Bahamas.";
+
+    public void ShowFact()
+    {
+        var rand = new Random();
+        RandomFact = Facts[rand.Next(Facts.Count)];
+    }
+}

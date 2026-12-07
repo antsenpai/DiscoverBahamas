@@ -1,0 +1,56 @@
+@page "/islands"
+@using MyIslands
+@using DiscoverBahamas.Components
+@rendermode InteractiveServer
+
+<PageTitle>Explore Our Islands</PageTitle>
+
+<h1>Explore Our Islands</h1>
+
+<p>Discover the beautiful islands of The Bahamas.</p>
+
+<input class="form-control mb-4"
+       placeholder="Search for an island..."
+       @bind="searchText"
+       @bind:event="oninput" />
+
+<div class="row">
+    @foreach (var island in filteredIslands)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+
+                <img src="@island.Image"
+                     alt="@island.Name"
+                     style="height:250px; object-fit:cover;" />
+
+                <div class="card-body">
+                    <h4>@island.Name</h4>
+                    <p>@island.Description</p>
+
+                    <p>
+                        <strong>Capital:</strong> @island.Capital
+                    </p>
+
+                    <a class="btn btn-primary"
+                       href="/islands/@island.Name">
+                        Learn More
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+
+    private string searchText = "";
+
+private List<IslandModel> islands = DiscoverBahamas.Components.IslandData.Islands;
+
+    private IEnumerable<IslandModel> filteredIslands =>
+        islands.Where(i =>
+            i.Name.Contains(searchText,
+            StringComparison.OrdinalIgnoreCase));
+}
